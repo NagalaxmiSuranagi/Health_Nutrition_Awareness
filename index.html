@@ -309,6 +309,120 @@
     </div>
 </section>
 
+
+<section id="account">
+    <h2>Join Our Health Community</h2>
+    <p>Create an account to receive health reminders.</p>
+
+    <div class="survey-box">
+        <h3>Create Your Account</h3>
+
+        <input type="text" id="signupUsername"
+               placeholder="Enter Username">
+
+        <br><br>
+
+        <input type="email" id="signupEmail"
+               placeholder="Enter Email Address">
+
+        <br><br>
+
+        <input type="password" id="signupPassword"
+               placeholder="Create Password">
+
+        <br><br>
+
+        <input type="password" id="confirmPassword"
+               placeholder="Confirm Password">
+
+        <br><br>
+
+        <button type="button" onclick="registerUser()">
+            Sign Up
+        </button>
+
+        <p id="signupStatus"></p>
+    </div>
+
+    <div class="survey-box">
+        <h3>Already Have an Account?</h3>
+
+        <input type="email" id="loginEmail"
+               placeholder="Enter Email Address">
+
+        <br><br>
+
+        <input type="password" id="loginPassword"
+               placeholder="Enter Password">
+
+        <br><br>
+
+        <button type="button" onclick="loginUser()">
+            Login
+        </button>
+
+        <button type="button" onclick="resetPassword()">
+            Forgot Password?
+        </button>
+
+        <p id="loginStatus"></p>
+    </div>
+</section>
+
+
+<section id="reminders">
+    <h2>Health Reminder Subscription</h2>
+
+    <p>Subscribe to receive healthy lifestyle reminders
+       directly on your device every hour!</p>
+
+    <div class="survey-box">
+
+        <h3>Select Your Health Reminders</h3>
+
+        <label>
+            <input type="checkbox" class="health-option" value="water">
+            💧 Drink Water
+        </label><br>
+
+        <label>
+            <input type="checkbox" class="health-option" value="food">
+            🥗 Healthy Food
+        </label><br>
+
+        <label>
+            <input type="checkbox" class="health-option" value="exercise">
+            🏃 Exercise
+        </label><br>
+
+        <label>
+            <input type="checkbox" class="health-option" value="sleep">
+            😴 Healthy Sleep
+        </label><br>
+
+        <label>
+            <input type="checkbox" class="health-option" value="hygiene">
+            🧼 Personal Hygiene
+        </label><br>
+
+        <label>
+            <input type="checkbox" class="health-option" value="mental">
+            🧘 Mental Wellness
+        </label><br><br>
+
+        <button type="button" onclick="subscribeHealthReminders()">
+            Subscribe Now
+        </button>
+
+        <p id="subscriptionStatus"></p>
+
+        <button type="button" onclick="unsubscribeHealthReminders()">
+            Unsubscribe
+        </button>
+
+    </div>
+</section>
+
 <section id="survey">
     <h2>Health Awareness Survey</h2>
     <p id="questionNumber">Question 1 of 5</p>
@@ -334,7 +448,13 @@
     <p>Eat Healthy, Live Better!</p>
 </footer>
 
-<script src="scripts.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
 
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+<scripts src="scripts.js"></scripts>
 </body>
 </html>
