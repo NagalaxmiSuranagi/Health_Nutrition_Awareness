@@ -253,3 +253,102 @@ function showGalleryInfo(type) {
 
     alert(galleryInfo[type]);
 }
+
+
+// Firebase Configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyCJycttOadazDVwYylu02S-j3GIpILqSrU",
+    authDomain: "health-nutrition-reminder.firebaseapp.com",
+    projectId: "health-nutrition-reminder",
+    storageBucket: "health-nutrition-reminder.firebasestorage.app",
+    messagingSenderId: "588359984343",
+    appId: "1:588359984343:web:d257e9282b5a871f5bbc92",
+    measurementId: "G-DH0EVEZZF9"
+
+};
+
+// Initialize Firebase
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+
+// USER REGISTRATION
+function registerUser() {
+    const username = document.getElementById("signupUsername").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const status = document.getElementById("signupStatus");
+
+    if (!username || !email || !password || !confirmPassword) {
+        status.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        status.textContent = "Passwords do not match.";
+        return;
+    }
+
+    if (password.length < 6) {
+        status.textContent = "Password must contain at least 6 characters.";
+        return;
+    }
+
+    auth.createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+            return userCredential.user.updateProfile({
+                displayName: username
+            });
+        })
+        .then(() => {
+            status.textContent = "Account created successfully! Please log in.";
+        })
+        .catch((error) => {
+            status.textContent = error.message;
+        });
+}
+
+// USER LOGIN
+function loginUser() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const status = document.getElementById("loginStatus");
+
+    if (!email || !password) {
+        status.textContent = "Enter your email and password.";
+        return;
+    }
+
+    auth.signInWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+            status.textContent =
+                "Welcome " + (userCredential.user.displayName || "User") + "!";
+        })
+        .catch((error) => {
+            status.textContent = error.message;
+        });
+}
+
+// FORGOT PASSWORD
+function resetPassword() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const status = document.getElementById("loginStatus");
+
+    if (!email) {
+        status.textContent = "Enter your email address first.";
+        return;
+    }
+
+    auth.sendPasswordResetEmail(email)
+        .then(() => {
+            status.textContent = "Password reset email sent!";
+        })
+        .catch((error) => {
+            status.textContent = error.message;
+        });
+}
