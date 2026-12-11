@@ -352,3 +352,68 @@ function resetPassword() {
             status.textContent = error.message;
         });
 }
+
+async function subscribeHealthReminders() {
+    const status = document.getElementById("subscriptionStatus");
+    const user = auth.currentUser;
+
+    if (!user) {
+        status.textContent = "Please log in first.";
+        return;
+    }
+
+    const selectedOptions = Array.from(
+        document.querySelectorAll(".health-option:checked")
+    ).map(option => option.value);
+
+    if (selectedOptions.length === 0) {
+        status.textContent = "Please select at least one reminder.";
+        return;
+    }
+
+    try {
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            status.textContent = "Please allow notifications in your browser.";
+            return;
+        }
+
+        const registration = await navigator.serviceWorker.register(
+            "/Health_Nutrition_Awareness/firebase-messaging-sw.js"
+        );
+
+        const messaging = firebase.messaging();
+
+        const token = await messaging.getToken({
+            vapidKey:"BD2fT1IgcW8R88PDNq3u5YXX6fDYwgsoiwzP1Fl9dvtigyoNFvh2xbDQ63dC8jF3kkHUAFNiYBKbmV0ajv0iOuk
+
+
+",
+            serviceWorkerRegistration: registration
+        });
+
+        if (!token) {
+            status.textContent = "Could not generate notification token.";
+            return;
+        }
+
+        await firebase.firestore()
+            .collection("subscribers")
+            .doc(user.uid)
+            .set({
+                username: user.displayName || "",
+                email: user.email,
+                categories: selectedOptions,
+                notificationToken: token,
+                subscribed: true,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+        status.textContent = "Subscription successful! 🎉";
+
+    } catch (error) {
+        console.error("Subscription error:", error);
+        status.textContent = "Subscription failed: " + error.message;
+    }
+}
