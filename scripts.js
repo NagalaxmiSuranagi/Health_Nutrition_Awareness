@@ -386,10 +386,7 @@ async function subscribeHealthReminders() {
         const messaging = firebase.messaging();
 
         const token = await messaging.getToken({
-            vapidKey:"BD2fT1IgcW8R88PDNq3u5YXX6fDYwgsoiwzP1Fl9dvtigyoNFvh2xbDQ63dC8jF3kkHUAFNiYBKbmV0ajv0iOuk
-
-
-",
+        vapidKey:"BD2fT1IgcW8R88PDNq3u5YXX6fDYwgsoiwzP1Fl9dvtigyoNFvh2xbDQ63dC8jF3kkHUAFNiYBKbmV0ajv0iOuk",
             serviceWorkerRegistration: registration
         });
 
